@@ -4,6 +4,8 @@ import MainLayout from "../../Layouts/MainLayout";
 import PersonalLoanPage from "../../Features/Finance/UI/Pages/PersonalLoanPage";
 import HomeLoanPage from "../../Features/Finance/UI/Pages/HomeLoanPage";
 import LoanAgainstProperty from "../../Features/Finance/UI/Pages/LoanAgainstProperty";
+import AboutUs from "../../Features/Finance/UI/Pages/AboutUs";
+import LoanBidding from "../../Features/Finance/UI/Pages/LoanBidding";
 
 // Lazy-loaded pages
 const HomePage = lazy(
@@ -95,8 +97,23 @@ const AppRoute = () => {
             </Suspense>
           ),
         },
+          {
+          path: "aboutUs",
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <AboutUs />
+            </Suspense>
+          ),
+        },
 
-
+         {
+          path: "loanBidding",
+          element: (
+            <Suspense fallback={<PageLoader />}>
+              <LoanBidding/>
+            </Suspense>
+          ),
+        },
 
 
 

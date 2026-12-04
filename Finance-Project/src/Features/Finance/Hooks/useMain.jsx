@@ -10,6 +10,7 @@ export const useMain = () => {
     handleSubmit,
     watch,
     reset,
+    trigger,
     formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: {
@@ -25,14 +26,15 @@ export const useMain = () => {
     console.log(data);
   };
 
-  return {
-    register,
-    handleSubmit,
-    watch,
-    reset,
-    errors,
-    isSubmitting,
-    onSubmit,
-    navigate,
-  };
+return {
+  register,
+  handleSubmit,
+  watch,
+  reset,
+  trigger,
+  errors,
+  isSubmitting,
+  onSubmit,
+  navigate,
+};
 };

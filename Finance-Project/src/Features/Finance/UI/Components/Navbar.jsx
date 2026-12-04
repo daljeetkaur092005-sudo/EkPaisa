@@ -10,6 +10,7 @@ import {
   UserRound,
   House,
   Building2,
+  ShieldCheck,
 } from "lucide-react";
 
 import newlogo from "/src/assets/newlogo.png";
@@ -43,29 +44,22 @@ const Navbar = () => {
   const location = useLocation();
 
   const navRef = useRef(null);
-  const desktopLoansRef = useRef(null);
   const mobileLoansRef = useRef(null);
 
   const isLoanActive = loanOptions.some(
     (loan) => loan.path === location.pathname
   );
 
-  // Close menus when route changes
+  // Close menus on route change
   useEffect(() => {
     setIsOpen(false);
     setLoansOpen(false);
   }, [location.pathname]);
 
-  // Close dropdown and mobile menu on outside click
+  // Outside click and Escape
   useEffect(() => {
     const handleOutsideClick = (event) => {
-      const clickedDesktopDropdown =
-        desktopLoansRef.current?.contains(event.target);
-
-      const clickedMobileDropdown =
-        mobileLoansRef.current?.contains(event.target);
-
-      if (!clickedDesktopDropdown && !clickedMobileDropdown) {
+      if (!mobileLoansRef.current?.contains(event.target)) {
         setLoansOpen(false);
       }
 
@@ -90,7 +84,7 @@ const Navbar = () => {
     };
   }, []);
 
-  // Hide navbar when homepage footer enters the screen
+  // Hide navbar when footer enters viewport
   useEffect(() => {
     const checkFooter = () => {
       const footer = document.querySelector("#home-footer");
@@ -102,10 +96,9 @@ const Navbar = () => {
 
       const rect = footer.getBoundingClientRect();
 
-      const footerVisible =
-        rect.top < window.innerHeight && rect.bottom > 0;
-
-      setHideNavbar(footerVisible);
+      setHideNavbar(
+        rect.top < window.innerHeight && rect.bottom > 0
+      );
     };
 
     checkFooter();
@@ -124,185 +117,214 @@ const Navbar = () => {
     setLoansOpen(false);
   };
 
+  // Desktop links
+  const desktopLinkClass = ({ isActive }) =>
+    `flex shrink-0 items-center justify-center whitespace-nowrap
+    rounded-full px-3 py-2 text-[12px] min-[1440px]:px-3.5
+    min-[1440px]:text-[13px] font-semibold
+    transition-colors duration-200 ${
+      isActive
+        ? "bg-[#103126] text-[#FFD95A]"
+        : "text-[#173D2B] hover:bg-[#F0F5F0] hover:text-[#087A3D]"
+    }`;
+
+  // Mobile links
   const mobileLinkClass = ({ isActive }) =>
-    `flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold transition-all duration-300 ${
+    `flex items-center gap-3 rounded-xl border px-4 py-3
+    text-sm font-semibold transition-all duration-300 ${
       isActive
         ? "border-[#D6A91F]/50 bg-[#D6A91F]/10 text-[#FFD95A]"
         : "border-white/10 text-white hover:border-[#FFD95A]/30 hover:bg-white/5"
     }`;
 
-  const desktopLinkClass = ({ isActive }) =>
-    `inline-flex items-center justify-center rounded-full px-3 py-2 text-xs font-semibold transition-all duration-300 xl:px-4 xl:text-[13px] ${
-      isActive
-        ? "bg-[#103126] text-[#FFD95A] shadow-sm"
-        : "text-[#173D2B] hover:bg-white/60 hover:text-[#087A3D]"
-    }`;
-
-  const loansButtonClass = `inline-flex items-center justify-center gap-1 rounded-full px-3 py-2 text-xs font-semibold transition-all duration-300 xl:px-4 xl:text-[13px] ${
-    isLoanActive || loansOpen
-      ? "bg-[#103126] text-[#FFD95A] shadow-sm"
-      : "text-[#173D2B] hover:bg-white/60 hover:text-[#087A3D]"
-  }`;
-
   return (
     <nav
       ref={navRef}
       aria-label="Main navigation"
-      className={`sticky top-0 z-50 w-full border-t-[3px] border-[#face3d] bg-gradient-to-r from-[#f5f2e2] via-[#f5f3e8] to-[#f5f2e2] shadow-[0_4px_20px_rgba(40,65,40,0.10)] backdrop-blur-xl transition-transform duration-300 ${
+      className={`sticky top-0 z-50 w-full border-t-[3px]
+      border-[#D6A91F] bg-white
+      shadow-[0_3px_15px_rgba(24,55,38,0.07)]
+      transition-transform duration-300 ${
         hideNavbar
           ? "pointer-events-none -translate-y-full"
           : "translate-y-0"
       }`}
     >
-      {/* Navbar Container */}
-      <div className="relative mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
+      {/* NAVBAR CONTAINER */}
+      <div
+        className="
+          mx-auto grid min-h-[60px] w-full max-w-[1600px]
+          grid-cols-[1fr_auto]
+          items-center gap-2
+          px-4 sm:px-6
 
-        {/* Logo */}
+          lg:min-h-[68px]
+          lg:grid-cols-[220px_minmax(0,1fr)_220px]
+          lg:gap-4 lg:px-10
+
+          min-[1440px]:grid-cols-[250px_minmax(0,1fr)_250px]
+          min-[1440px]:gap-5 min-[1440px]:px-14
+        "
+      >
+        {/* LOGO */}
         <NavLink
           to="/"
           onClick={closeMenu}
           aria-label="EkPaisa home"
-          className="flex min-w-0 shrink items-center"
+          className="
+            flex w-full shrink-0 items-center justify-start
+            lg:justify-center
+          "
         >
           <img
             src={newlogo}
             alt="EkPaisa"
-            width="160"
-            height="80"
+            width="190"
+            height="90"
             fetchPriority="high"
-            className="h-12 w-auto max-w-[130px] object-contain sm:h-16 sm:max-w-[155px] lg:h-[72px] lg:max-w-[170px]"
+            className="
+              h-10 w-full object-contain object-left
+              lg:h-[58px] lg:max-w-[170px] lg:object-center
+              min-[1440px]:h-[58px]
+            "
           />
         </NavLink>
 
-        {/* Desktop Navigation */}
-        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-[#D6A91F]/50 bg-gradient-to-r from-[#face3d] via-[#e2c260] to-[#f3d267] p-1 shadow-[0_3px_10px_rgba(130,100,20,0.10)] lg:flex">
-
-          {/* Home */}
+        {/* DESKTOP NAVIGATION */}
+        <div
+          className="
+            hidden min-w-0 items-center justify-center
+            gap-3
+            min-[1280px]:gap-4
+            min-[1440px]:gap-5
+            lg:flex
+          "
+        >
           <NavLink
             to="/"
             end
-            onClick={() => setLoansOpen(false)}
+            onClick={closeMenu}
             className={desktopLinkClass}
           >
             Home
           </NavLink>
 
-          {/* Desktop Loans Dropdown */}
-          <div ref={desktopLoansRef} className="relative">
-            <button
-              type="button"
-              onClick={() => setLoansOpen((prev) => !prev)}
-              aria-expanded={loansOpen}
-              aria-haspopup="true"
-              aria-controls="desktop-loan-menu"
-              className={loansButtonClass}
+          {loanOptions.map((loan) => (
+            <NavLink
+              key={loan.path}
+              to={loan.path}
+              end
+              onClick={closeMenu}
+              className={desktopLinkClass}
             >
-              Loans
+              {loan.title}
+            </NavLink>
+          ))}
 
-              <ChevronDown
-                size={14}
-                aria-hidden="true"
-                className={`transition-transform duration-300 ${
-                  loansOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            {loansOpen && (
-              <div
-                id="desktop-loan-menu"
-                className="absolute left-0 top-full z-50 w-[min(320px,calc(100vw-24px))] pt-3"
-              >
-                <div className="overflow-hidden rounded-2xl border border-[#D6A91F]/40 bg-gradient-to-br from-[#173D2B] via-[#103D2A] to-[#0B3020] p-2 shadow-[0_15px_45px_rgba(0,0,0,0.25)]">
-
-                  <div className="px-3 py-2">
-                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#FFD95A]">
-                      Explore Loans
-                    </p>
-                  </div>
-
-                  {loanOptions.map((loan) => {
-                    const Icon = loan.icon;
-
-                    return (
-                      <NavLink
-                        key={loan.path}
-                        to={loan.path}
-                        onClick={closeMenu}
-                        className={({ isActive }) =>
-                          `group flex items-center gap-3 rounded-xl p-3 transition-all duration-200 ${
-                            isActive
-                              ? "bg-white/15"
-                              : "hover:bg-white/10"
-                          }`
-                        }
-                      >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FFD95A]/25 bg-[#087A3D]/30 text-[#FFD95A] transition group-hover:bg-[#087A3D]/50 sm:h-11 sm:w-11">
-                          <Icon size={21} aria-hidden="true" />
-                        </span>
-
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-semibold text-white transition group-hover:text-[#FFD95A]">
-                            {loan.title}
-                          </span>
-
-                          <span className="mt-1 block text-xs text-gray-300">
-                            {loan.description}
-                          </span>
-                        </span>
-
-                        <ArrowUpRight
-                          size={16}
-                          aria-hidden="true"
-                          className="shrink-0 text-gray-400 transition group-hover:text-[#FFD95A]"
-                        />
-                      </NavLink>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Blogs */}
           <NavLink
             to="/blogs"
-            onClick={() => setLoansOpen(false)}
+            onClick={closeMenu}
             className={desktopLinkClass}
           >
             Blogs
           </NavLink>
+
+          <NavLink
+            to="/aboutUs"
+            onClick={closeMenu}
+            className={desktopLinkClass}
+          >
+            About Us
+          </NavLink>
+
+          <a
+            href="/loanBidding"
+            onClick={closeMenu}
+            className="
+              flex shrink-0 items-center justify-center
+              whitespace-nowrap rounded-full px-2.5 py-2
+              text-[12px] font-semibold text-[#34483E]
+              transition-colors duration-200
+              hover:bg-[#F0F5F0] hover:text-[#087A3D]
+              min-[1440px]:px-3 min-[1440px]:text-[13px]
+            "
+          >
+            Loan Bidding
+          </a>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* DESKTOP ACTION */}
+        <div className="hidden w-full shrink-0 justify-center xl:flex">
+          <NavLink
+            to="/loan-against-property"
+            className="
+              group flex w-full max-w-[190px] items-center
+              justify-center gap-2
+              whitespace-nowrap rounded-lg
+              bg-gradient-to-r from-[#D6A91F] to-[#EABD4C]
+              px-3 py-3 text-[12px] font-bold text-[#173D2B]
+              shadow-sm
+              transition-all duration-500 ease-in-out
+              hover:from-[#EABD4C] hover:to-[#D6A91F]
+              hover:-translate-y-0.5 hover:shadow-md
+            "
+          >
+            <ShieldCheck size={16} />
+            Explore Property
+            <ArrowUpRight
+              size={15}
+              className="
+                transition-transform duration-300
+                group-hover:translate-x-1
+                group-hover:-translate-y-1
+              "
+            />
+          </NavLink>
+        </div>
+
+        {/* MOBILE MENU BUTTON */}
         <button
           type="button"
           onClick={() => {
             setIsOpen((prev) => !prev);
             setLoansOpen(false);
           }}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D6A91F]/60 bg-[#173D2B] text-[#FFD95A] shadow-sm transition-all duration-300 hover:bg-[#24543A] active:scale-95 sm:h-11 sm:w-11 lg:hidden"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="
+            ml-auto flex h-10 w-10 shrink-0
+            items-center justify-center justify-self-end
+            rounded-xl border border-[#D6A91F]/60
+            bg-[#173D2B] text-[#FFD95A] shadow-sm
+            transition-all duration-300
+            hover:bg-[#24543A]
+            active:scale-95 lg:hidden
+          "
+          aria-label={
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
         >
           {isOpen ? (
-            <X size={23} strokeWidth={2.5} aria-hidden="true" />
+            <X size={23} strokeWidth={2.5} />
           ) : (
-            <Menu size={23} strokeWidth={2.5} aria-hidden="true" />
+            <Menu size={23} strokeWidth={2.5} />
           )}
         </button>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* MOBILE NAVIGATION */}
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-[#D6A91F]/40 bg-gradient-to-b from-[#173D2B] via-[#123724] to-[#0B3020] px-3 py-4 shadow-[0_12px_28px_rgba(0,0,0,0.18)] sm:px-5 sm:py-5 lg:hidden"
+          className="
+            border-t border-[#D6A91F]/40
+            bg-gradient-to-b from-[#173D2B] via-[#123724]
+            to-[#0B3020] px-3 py-4
+            shadow-[0_12px_28px_rgba(0,0,0,0.18)]
+            sm:px-5 sm:py-5 lg:hidden
+          "
         >
           <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2">
-
-            {/* Mobile Home */}
             <NavLink
               to="/"
               end
@@ -313,7 +335,7 @@ const Navbar = () => {
               Home
             </NavLink>
 
-            {/* Mobile Loans Dropdown */}
+            {/* LOANS DROPDOWN */}
             <div ref={mobileLoansRef}>
               <button
                 type="button"
@@ -321,11 +343,14 @@ const Navbar = () => {
                 aria-expanded={loansOpen}
                 aria-haspopup="true"
                 aria-controls="mobile-loan-menu"
-                className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-sm font-semibold transition-all duration-300 ${
-                  isLoanActive || loansOpen
-                    ? "border-[#FFD95A]/60 bg-[#D6A91F]/15 text-[#FFD95A]"
-                    : "border-white/10 text-white hover:border-[#FFD95A]/30 hover:bg-white/5"
-                }`}
+                className={`
+                  flex w-full items-center justify-between
+                  rounded-xl border px-4 py-3 text-sm font-semibold
+                  transition-all duration-300 ${
+                    isLoanActive || loansOpen
+                      ? "border-[#FFD95A]/60 bg-[#D6A91F]/15 text-[#FFD95A]"
+                      : "border-white/10 text-white hover:border-[#FFD95A]/30 hover:bg-white/5"
+                  }`}
               >
                 <span className="flex items-center gap-3">
                   <Building2 size={18} className="text-[#FFD95A]" />
@@ -334,18 +359,20 @@ const Navbar = () => {
 
                 <ChevronDown
                   size={18}
-                  aria-hidden="true"
-                  className={`text-[#FFD95A] transition-transform duration-300 ${
-                    loansOpen ? "rotate-180" : ""
-                  }`}
+                  className={`
+                    text-[#FFD95A] transition-transform
+                    duration-300 ${loansOpen ? "rotate-180" : ""}
+                  `}
                 />
               </button>
 
-              {/* Mobile Loan Options */}
               {loansOpen && (
                 <div
                   id="mobile-loan-menu"
-                  className="ml-3 mt-2 flex flex-col gap-1 border-l-2 border-[#FFD95A]/60 py-1 pl-3"
+                  className="
+                    ml-3 mt-2 flex flex-col gap-1
+                    border-l-2 border-[#FFD95A]/60 py-1 pl-3
+                  "
                 >
                   {loanOptions.map((loan) => {
                     const Icon = loan.icon;
@@ -356,7 +383,9 @@ const Navbar = () => {
                         to={loan.path}
                         onClick={closeMenu}
                         className={({ isActive }) =>
-                          `flex items-center gap-3 rounded-xl border px-3 py-3 text-sm transition-all duration-200 ${
+                          `flex items-center gap-3 rounded-xl
+                          border px-3 py-3 text-sm transition-all
+                          duration-200 ${
                             isActive
                               ? "border-[#FFD95A]/40 bg-[#D6A91F]/15 text-[#FFD95A]"
                               : "border-transparent text-gray-200 hover:border-white/10 hover:bg-white/5 hover:text-[#FFD95A]"
@@ -365,7 +394,6 @@ const Navbar = () => {
                       >
                         <Icon
                           size={18}
-                          aria-hidden="true"
                           className="shrink-0 text-[#FFD95A]"
                         />
 
@@ -375,7 +403,6 @@ const Navbar = () => {
 
                         <ArrowUpRight
                           size={15}
-                          aria-hidden="true"
                           className="shrink-0 text-[#FFD95A]/70"
                         />
                       </NavLink>
@@ -385,7 +412,6 @@ const Navbar = () => {
               )}
             </div>
 
-            {/* Mobile Blogs */}
             <NavLink
               to="/blogs"
               onClick={closeMenu}
@@ -393,6 +419,45 @@ const Navbar = () => {
             >
               <ArrowUpRight size={18} className="shrink-0 text-[#FFD95A]" />
               Blogs
+            </NavLink>
+
+            <NavLink
+              to="/aboutUs"
+              onClick={closeMenu}
+              className={mobileLinkClass}
+            >
+              <ArrowUpRight size={18} className="shrink-0 text-[#FFD95A]" />
+              About Us
+            </NavLink>
+
+            <a
+              href="/loanBidding"
+              onClick={closeMenu}
+              className="
+                flex items-center gap-3 rounded-xl
+                border border-white/10 px-4 py-3
+                text-sm font-semibold text-white
+                transition-all duration-300
+                hover:border-[#FFD95A]/30 hover:bg-white/5
+              "
+            >
+              <ArrowUpRight size={18} className="shrink-0 text-[#FFD95A]" />
+              Loan Bidding
+            </a>
+
+            <NavLink
+              to="/loan-against-property"
+              onClick={closeMenu}
+              className="
+                mt-1 flex items-center justify-center gap-2
+                rounded-xl bg-gradient-to-r
+                from-[#D6A91F] to-[#EABD4C]
+                px-4 py-3 text-sm font-bold text-[#173D2B]
+              "
+            >
+              <ShieldCheck size={17} />
+              Explore Property
+              <ArrowUpRight size={16} />
             </NavLink>
           </div>
         </div>

@@ -324,8 +324,7 @@ const LoanAgainstProperty = () => {
               </h1>
 
               <p className="mt-5 max-w-lg text-sm leading-7 text-[#66736A] sm:mt-6 sm:text-base sm:leading-8 md:text-lg">
-                Give your property a new purpose. Explore financing options
-                that can help you work towards your personal or business goals.
+              Give your property a new purpose. Explore financing options that can support your personal or business goals.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:flex-wrap sm:mt-8 sm:gap-4">
@@ -641,7 +640,7 @@ const LoanAgainstProperty = () => {
                     </h3>
 
                     <p className="mt-1 text-xs leading-5 text-[#6B7A6D] sm:text-sm">
-                      Read the lender's terms and make a repayment plan.
+                      Understand the lender's terms, review all associated costs and plan your repayments carefully.
                     </p>
                   </div>
                 </div>
@@ -672,8 +671,7 @@ const LoanAgainstProperty = () => {
               </h2>
 
               <p className="mt-4 text-sm leading-7 text-white/70 sm:text-base">
-                The exact process and approval timeline depend on the lender
-                and the documents provided.
+             The process and approval timeline may vary depending on the lender and the documents submitted.
               </p>
             </motion.div>
 
@@ -890,8 +888,7 @@ const LoanAgainstProperty = () => {
                 </h2>
 
                 <p className="mt-4 text-sm leading-7 text-[#45614B] sm:text-base">
-                  Explore your options, compare the costs and understand the
-                  repayment commitment before choosing a loan.
+               Explore your options, compare the costs and understand your repayment commitments before choosing a loan.
                 </p>
               </div>
 

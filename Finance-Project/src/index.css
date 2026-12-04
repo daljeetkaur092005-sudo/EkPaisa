@@ -30,3 +30,106 @@ body {
 @theme {
   --font-sans: "Inter", sans-serif;
 }
+
+/* =========================================
+   EKPAISA RESPONSIVE SPACING SYSTEM
+========================================= */
+
+.responsive-home {
+  --section-x: clamp(12px, 3.5vw, 48px);
+  --section-y: clamp(32px, 5vw, 64px);
+  --content-gap: clamp(16px, 2.5vw, 32px);
+  --card-padding: clamp(14px, 2vw, 24px);
+  --element-gap: clamp(10px, 1.5vw, 20px);
+}
+
+/* Section spacing */
+.responsive-home .responsive-section {
+  padding-inline: var(--section-x);
+  padding-block: var(--section-y);
+}
+
+/* Section content */
+.responsive-home .responsive-content {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+/* Responsive grid gaps */
+.responsive-home .responsive-grid {
+  gap: var(--content-gap);
+}
+
+/* Responsive card padding */
+.responsive-home .responsive-card {
+  padding: var(--card-padding);
+}
+
+/* Responsive element spacing */
+.responsive-home .responsive-elements {
+  gap: var(--element-gap);
+}
+
+/* Small phones */
+@media (max-width: 375px) {
+  .responsive-home {
+    --section-x: 12px;
+    --section-y: 28px;
+    --content-gap: 12px;
+    --card-padding: 13px;
+    --element-gap: 9px;
+  }
+}
+
+/* Regular and large phones */
+@media (min-width: 376px) and (max-width: 480px) {
+  .responsive-home {
+    --section-x: 16px;
+    --section-y: 36px;
+    --content-gap: 15px;
+    --card-padding: 16px;
+    --element-gap: 12px;
+  }
+}
+
+/* Tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .responsive-home {
+    --section-x: 24px;
+    --section-y: 44px;
+    --content-gap: 20px;
+    --card-padding: 20px;
+    --element-gap: 16px;
+  }
+}
+
+/* Small laptops */
+@media (min-width: 769px) and (max-width: 1199px) {
+  .responsive-home {
+    --section-x: 32px;
+    --section-y: 52px;
+    --content-gap: 24px;
+    --card-padding: 22px;
+    --element-gap: 18px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+  .responsive-home {
+    --section-x: clamp(32px, 3vw, 48px);
+    --section-y: clamp(56px, 5vw, 72px);
+    --content-gap: 28px;
+    --card-padding: 24px;
+    --element-gap: 20px;
+  }
+}
+
+/* Extra large screens */
+@media (min-width: 1600px) {
+  .responsive-home {
+    --section-x: 48px;
+    --section-y: 76px;
+  }
+}

@@ -20,9 +20,9 @@ import {
   Wallet,
 } from "lucide-react";
 
-import homeHero from "/src/assets/personal-loan.webp";
-import homeImageOne from "/src/assets/personalimageone.png";
-import homeImageTwo from "/src/assets/personalimagetwo.png";
+import newhome from "/src/assets/newhome.webp";
+import newhometwo from "/src/assets/newhometwo.avif";
+
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -208,14 +208,14 @@ const HomeLoanPage = () => {
                 className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#E9DFC7] bg-white px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#80621A] sm:px-4 sm:text-xs sm:tracking-[0.16em]"
               >
                 <Sparkles size={15} className="shrink-0" />
-                Your home journey starts here
+                YOUR HOME JOURNEY STARTS HERE
               </motion.div>
 
               <motion.h1
                 variants={reveal}
                 className="mt-6 max-w-2xl text-[2.5rem] font-black leading-[1.08] tracking-tight sm:mt-7 sm:text-5xl sm:leading-[1.04] md:text-6xl lg:text-[4.5rem]"
               >
-                More than a house.
+                More than a house
 
                 <span className="mt-2 block font-serif font-medium italic text-[#A67B16] sm:mt-3">
                   A place to belong.
@@ -226,9 +226,7 @@ const HomeLoanPage = () => {
                 variants={reveal}
                 className="mt-5 max-w-lg text-sm leading-7 text-[#66766A] sm:mt-6 sm:text-base sm:leading-8 lg:text-lg"
               >
-                Take the next step towards your dream home with a clearer
-                understanding of home loans, lender requirements and the
-                decisions that matter.
+                Take the next step towards your dream home with a better understanding of home loans, lender requirements, and the key decisions that shape your home-buying journey.
               </motion.p>
 
               <motion.div
@@ -291,7 +289,7 @@ const HomeLoanPage = () => {
               <div className="relative h-[340px] overflow-hidden rounded-[1.5rem] sm:h-[440px] sm:rounded-[2rem] md:h-[510px] md:rounded-[2.5rem]">
 
                 <motion.img
-                  src={homeHero}
+                  src={newhome}
                   alt="Modern home representing home loan and property financing"
                   fetchPriority="high"
                   initial={{ scale: 1.12 }}
@@ -316,15 +314,17 @@ const HomeLoanPage = () => {
 
                     <div className="min-w-0">
                       <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#A67B16] sm:text-xs sm:tracking-[0.15em]">
-                        Your next chapter
+                        YOUR NEXT CHAPTER
                       </p>
 
                       <h2 className="mt-1 text-lg font-black sm:mt-2 sm:text-2xl">
-                        A home of your own.
+                      A home of your own.
+
+
                       </h2>
 
                       <p className="mt-1 max-w-sm text-xs leading-5 text-[#68776D] sm:mt-2 sm:text-sm sm:leading-6">
-                        Start with a plan that fits your finances and future.
+                        Begin your journey with a plan that aligns with your finances, goals, and future.
                       </p>
                     </div>
 
@@ -438,7 +438,7 @@ const HomeLoanPage = () => {
 
               <div>
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#A67B16] sm:text-xs sm:tracking-[0.2em]">
-                  The journey to your home
+                  THE JOURNEY TO YOUR HOME
                 </p>
 
                 <h2 id="home-journey-heading" className="mt-3 max-w-2xl text-3xl font-black leading-tight sm:mt-4 sm:text-4xl md:text-5xl">
@@ -446,10 +446,7 @@ const HomeLoanPage = () => {
                 </h2>
               </div>
 
-              <p className="max-w-md text-sm leading-7 text-[#6B786E] sm:text-base md:justify-self-end">
-                From working out your budget to reviewing the final loan terms,
-                take each step with care and clarity.
-              </p>
+           
 
             </motion.div>
 
@@ -535,7 +532,7 @@ const HomeLoanPage = () => {
               <div className="absolute -left-3 -top-3 h-20 w-20 rounded-full border border-[#D8B64E]/40 sm:-left-5 sm:-top-5 sm:h-28 sm:w-28" />
 
               <motion.img
-                src={homeImageOne}
+                src="https://ourtop10.com.au/wp-content/uploads/home-loan-structure-fixed-variable-or-split-loan.jpg"
                 alt="Planning and reviewing a home purchase"
                 loading="lazy"
                 whileHover={{ scale: 1.035 }}
@@ -589,9 +586,7 @@ const HomeLoanPage = () => {
                 variants={reveal}
                 className="mt-4 text-sm leading-7 text-white/65 sm:mt-5 sm:text-base sm:leading-8"
               >
-                A home loan is a long-term financial commitment. Look beyond
-                the advertised rate and consider the full cost of buying and
-                maintaining your property.
+       Explore your home loan options, understand the costs, and choose a path that fits your finances and future.
               </motion.p>
 
               <div className="mt-7 space-y-5 sm:mt-8 sm:space-y-6">
@@ -656,7 +651,7 @@ const HomeLoanPage = () => {
                 variants={reveal}
                 className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#A67B16] sm:text-xs sm:tracking-[0.2em]"
               >
-                Get your paperwork ready
+                GET YOUR PAPERWORK READY
               </motion.p>
 
               <motion.h2
@@ -671,8 +666,7 @@ const HomeLoanPage = () => {
                 variants={reveal}
                 className="mt-4 max-w-lg text-sm leading-7 text-[#6B786E] sm:mt-5 sm:text-base sm:leading-8"
               >
-                The lender may ask for financial and property records to assess
-                your application. Requirements differ depending on your situation.
+               The lender may request financial and property documents to assess your application. Requirements may vary depending on your circumstances.
               </motion.p>
 
               <motion.div
@@ -831,12 +825,11 @@ const HomeLoanPage = () => {
                 </p>
 
                 <h2 className="mt-3 text-2xl font-black leading-tight sm:mt-4 sm:text-4xl lg:text-5xl">
-                  Ready to take the next step towards home?
+                  Ready to take the next step towards your dream home?
                 </h2>
 
                 <p className="mt-3 text-sm leading-7 text-[#5E6658] sm:mt-4 sm:text-base">
-                  Explore your options, prepare your documents and make an
-                  informed decision at your own pace.
+                 Explore your options, get your documents ready and make a confident, informed decision at your own pace.
                 </p>
               </div>
 
@@ -856,8 +849,8 @@ const HomeLoanPage = () => {
 
         {/* FOOTER */}
         <footer className="bg-[#17372B] px-4 py-6 text-center text-xs leading-6 text-white/65 sm:px-5 sm:py-7 sm:text-sm">
-          © {new Date().getFullYear()} EkPaisa. Information is general and is
-          not a loan offer or approval guarantee.
+          © {new Date().getFullYear()} EkPaisa. All rights reserved.
+      Information provided is for general guidance only and does not constitute a loan offer or guarantee of approval.
         </footer>
 
       </main>

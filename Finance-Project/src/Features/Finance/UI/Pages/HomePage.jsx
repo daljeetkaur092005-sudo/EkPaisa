@@ -53,6 +53,7 @@ import short from "/src/assets/short.jpg";
 import coins from "/src/assets/coins.webp";
 import property from "/src/assets/property.webp";
 import homekey from "/src/assets/homekey.webp";
+import keyimagetwo from "/src/assets/keyimagetwo.png";
 
 // ============================================================
 // ANIMATION VARIANTS
@@ -140,38 +141,92 @@ const formatCurrency = (amount) =>
 // ============================================================
 
 const HomePage = () => {
-  const {
-    navigate,
-    register,
-    handleSubmit,
-    watch,
-    reset,
-    errors,
-    isSubmitting,
-  } = useMain();
+const {
+  navigate,
+  register,
+  handleSubmit,
+  watch,
+  reset,
+  trigger,
+  errors,
+  isSubmitting,
+} = useMain();
 
   const [formStep, setFormStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
 
-
 const handleLoanFormSubmit = async (data) => {
+
+
+  // Step 1 and Step 2
   if (formStep < 3) {
     setFormStep((current) => current + 1);
     return;
   }
 
   try {
-    await addDoc(collection(db, "loanApplications"), {
-      ...data,
+    if (!db) {
+      throw new Error("Firebase database is not initialized");
+    }
+
+    const finalData = {
+      loanType: data.loanType,
+      loanAmount: Number(data.loanAmount),
+      fullName: data.fullName,
+      mobileNumber: data.mobileNumber,
+      monthlyIncome: Number(data.monthlyIncome),
       createdAt: serverTimestamp(),
-    });
+    };
+
+
+
+    const docRef = await addDoc(
+      collection(db, "loanApplications"),
+      finalData
+    );
+
+    
 
     setSubmitted(true);
+
   } catch (error) {
-    console.error("Firebase submission error:", error);
-    alert("Unable to submit application. Please try again.");
+    console.error("FIREBASE ERROR:", error);
+    console.error("ERROR CODE:", error.code);
+    console.error("ERROR MESSAGE:", error.message);
+
+    alert(`Submission failed: ${error.message}`);
   }
 };
+
+
+
+const prompt = `
+You are EkPaisa Loan Assistant.
+
+Tell me about EkPaisa Personal Loans,
+including eligibility, documents and benefits.
+`;
+
+const handleLoanAssistant = () => {
+  const url = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+
+  window.open(url, "_blank");
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   // EMI CALCULATOR
 
@@ -263,7 +318,7 @@ const handleLoanFormSubmit = async (data) => {
       className="w-full min-w-0 overflow-x-clip bg-white font-sans text-[#102016] [&_button]:transition-all [&_button]:duration-300 [&_button]:ease-out [&_button:focus-visible]:outline-none [&_button:focus-visible]:ring-2 [&_button:focus-visible]:ring-[#D6A91F] [&_button:focus-visible]:ring-offset-2 [&_a]:transition-all [&_a]:duration-300 [&_a]:ease-out"
     >
       <Helmet>
-        <title>EkPaisa Intelligence Behind Every Rupee.</title>
+        <title>EkPaisa | Personal Loans, Home Loans & Loan Against Property</title>
         <meta
           name="description"
           content="Explore loan against property, personal loans and home loans with EkPaisa. Understand loan eligibility, interest rates, repayment options and calculate your EMI."
@@ -306,7 +361,8 @@ const handleLoanFormSubmit = async (data) => {
 
         <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden bg-[#102016]">
           <img
-            src={short}
+            src={keyimagetwo}
+            // src={short}
             alt="EkPaisa financial background"
             loading="eager"
             fetchPriority="high"
@@ -364,7 +420,7 @@ const handleLoanFormSubmit = async (data) => {
               className="mt-5 max-w-xl text-base leading-7 text-white/95 sm:mt-6 sm:text-lg sm:leading-8 min-[1200px]:text-lg"
             >
               Get a Loan Against Property (LAP) with interest rates starting at{" "}
-              <span className="font-semibold text-[#F1C638]">9% p.a.</span>
+              <span className="font-semibold text-[#F1C638]">8% p.a.</span>
             </motion.p>
 
             <motion.p
@@ -381,7 +437,7 @@ const handleLoanFormSubmit = async (data) => {
 
             <motion.button
               type="button"
-              onClick={() => navigate("/personal-loan")}
+      onClick={handleLoanAssistant}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.15 }}
@@ -412,7 +468,7 @@ const handleLoanFormSubmit = async (data) => {
               </span>
 
               <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F0F8F1] text-[#087A3D] transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#E3F1E6] sm:h-10 sm:w-10">
-                <ArrowUpRight size={21} strokeWidth={2.4} />
+                <ArrowUpRight size={21} strokeWidth={2.4}  />
               </span>
             </motion.button>
 
@@ -436,7 +492,7 @@ const handleLoanFormSubmit = async (data) => {
                 {
                   icon: ShieldCheck,
                   label: "Starting at",
-                  value: "9% p.a.",
+                  value: "8% p.a.",
                 },
                 {
                   icon: Zap,
@@ -493,10 +549,15 @@ const handleLoanFormSubmit = async (data) => {
             style={{ transformPerspective: 1200 }}
             className="relative mx-auto w-full min-w-0 max-w-[420px] justify-self-center min-[1200px]:justify-self-end"
           >
-            <form
-  onSubmit={handleSubmit(handleLoanFormSubmit)}
-              className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-white/70 bg-white shadow-2xl shadow-black/20"
-            >
+  <form
+  onSubmit={handleSubmit(
+    handleLoanFormSubmit,
+    (errors) => {
+      console.error("FORM VALIDATION FAILED:", errors);
+    }
+  )}
+  className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-white/70 bg-white shadow-2xl shadow-black/20">
+
               {submitted ? (
                 <div className="flex min-h-[400px] flex-col items-center justify-center px-5 py-8 text-center sm:px-8 sm:py-10">
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF4EC] text-[#087A3D]">
@@ -707,7 +768,7 @@ const handleLoanFormSubmit = async (data) => {
   })}
                                 type="number"
                                 min="1"
-                                required
+                            
 
                                 placeholder="e.g. 500000"
                                 className="min-w-0 flex-1 bg-white px-3 py-3 text-sm text-[#102016] outline-none placeholder:text-[#9AA69C] sm:px-3.5"
@@ -758,7 +819,7 @@ const handleLoanFormSubmit = async (data) => {
   })}
                                 type="text"
                                 autoComplete="name"
-                                required
+                            
                                 placeholder="Enter your full name"
                                 className={`${inputClass} pl-11`}
                               />
@@ -784,7 +845,7 @@ const handleLoanFormSubmit = async (data) => {
                                 pattern="[0-9]{10}"
                                 maxLength={10}
                                 autoComplete="tel-national"
-                                required
+                            
                              
                                 placeholder="10-digit mobile number"
                                 className="min-w-0 flex-1 bg-white px-3 py-3 text-sm text-[#102016] outline-none placeholder:text-[#9AA69C]"
@@ -831,7 +892,7 @@ const handleLoanFormSubmit = async (data) => {
                            
                                 type="number"
                                 min="1"
-                                required
+                            
                                 
                                 placeholder="Enter monthly income"
                                 className="min-w-0 flex-1 bg-white px-3 py-3 text-sm text-[#102016] outline-none placeholder:text-[#9AA69C] sm:px-3.5"

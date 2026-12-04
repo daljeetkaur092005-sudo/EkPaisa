@@ -92,8 +92,8 @@ const loanHighlights = [
 const eligibilityItems = [
   "Meet the lender's minimum age requirement",
   "Have a regular source of income",
-  "Meet the lender's income and credit criteria",
-  "Provide valid identity and address documents",
+  "Meet the lender's income and credit score requirements",
+  "Provide acceptable identity and address proof",
 ];
 
 const documents = [
@@ -138,22 +138,22 @@ const faqs = [
   {
     question: "What can a personal loan be used for?",
     answer:
-      "Depending on the lender's terms, a personal loan may be used for planned expenses, travel, education costs, home needs or unexpected bills. Check the loan agreement for any restrictions.",
+     "A personal loan may help cover expenses such as travel, education, home improvements or unexpected bills, depending on the lender's terms. Always review the loan agreement for any restrictions.",
   },
   {
     question: "How is the interest rate decided?",
     answer:
-      "The lender may consider your income, credit history, existing repayments, loan amount and tenure. Compare the annual rate, fees and total repayment before choosing.",
+      "Lenders may consider your income, credit history, existing financial commitments, loan amount and repayment tenure when determining the interest rate. Compare rates, fees and the total repayment amount before choosing.",
   },
   {
     question: "What affects personal loan eligibility?",
     answer:
-      "Eligibility rules differ by lender. Age, income stability, credit history, existing obligations and required documents may be considered.",
+      "Eligibility criteria vary between lenders. Factors such as age, income stability, credit history, existing financial obligations and required documents may influence your eligibility.",
   },
   {
     question: "Are approval and interest rates guaranteed?",
     answer:
-      "No. Approval, offered amount, rate and processing time depend on the lender's checks and final terms.",
+      "No. Loan approval, the amount offered, interest rate and processing time depend on the lender's assessment and final terms.",
   },
 ];
 
@@ -230,16 +230,16 @@ const PersonalLoanPage = () => {
               className="inline-flex items-center gap-2 rounded-full border border-[#CDE5D4] bg-white/85 px-3 py-2 text-xs font-bold text-[#087A3D] sm:px-4 sm:text-sm"
             >
               <Wallet size={17} />
-              Personal Loan Guide
+              PERSONAL LOAN GUIDE
             </motion.span>
 
             <motion.h1
               variants={fadeUp}
               className="mt-5 text-3xl font-black leading-tight tracking-tight sm:mt-6 sm:text-4xl md:text-5xl lg:text-6xl"
             >
-              Understand Personal Loans,
+            Make Smarter Borrowing Decisions.
               <span className="mt-2 block text-[#087A3D]">
-                Before You Apply.
+            Everything You Need to Know Before Applying.
               </span>
             </motion.h1>
 
@@ -247,9 +247,7 @@ const PersonalLoanPage = () => {
               variants={fadeUp}
               className="mt-4 max-w-xl text-sm leading-6 text-[#4E6559] sm:mt-5 sm:text-base sm:leading-7 md:text-lg"
             >
-              Learn how personal loans work, what lenders may check, which
-              documents could be required and how to compare the full cost of
-              borrowing.
+          Understand personal loan eligibility, interest rates, required documents and repayment options. Explore what lenders consider and learn how to choose a loan that fits your financial needs.
             </motion.p>
 
             {/* Hero Buttons */}
@@ -268,7 +266,7 @@ const PersonalLoanPage = () => {
               </motion.a>
 
               <motion.a
-                href="#eligibility"
+                href="/"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
                 className="inline-flex w-full items-center justify-center rounded-xl border border-[#BFD8C7] bg-white/80 px-5 py-3.5 text-sm font-bold text-[#087A3D] transition-colors hover:bg-white min-[480px]:w-auto sm:text-base"
@@ -319,23 +317,22 @@ const PersonalLoanPage = () => {
 
               <div className="p-2 pt-4 sm:pt-5">
                 <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#087A3D]">
-                  Know before you borrow
+                  SMART BORROWING GUIDE
                 </p>
 
                 <h2 className="mt-2 text-xl font-black sm:text-2xl">
-                  Look beyond the monthly EMI
+                  Don't Just Compare EMIs. Compare the Complete Cost.
                 </h2>
 
                 <p className="mt-2 text-sm leading-6 text-[#65776C]">
-                  Compare the interest rate, processing fees, repayment
-                  schedule and total amount payable.
+            A low monthly EMI doesn't always mean a cheaper loan. Look at the interest rate, processing charges, repayment tenure and total repayment amount before making your decision.
                 </p>
 
                 <a
                   href="#compare"
                   className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[#087A3D] transition-transform hover:translate-x-1"
                 >
-                  What should I compare?
+                  Explore What to Compare
                   <ArrowRight size={16} />
                 </a>
               </div>
@@ -353,17 +350,15 @@ const PersonalLoanPage = () => {
         <Reveal>
           <div className="max-w-2xl">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#087A3D] sm:text-sm">
-              Personal loan basics
+              PERSONAL LOAN BASICS
             </p>
 
             <h2 className="mt-3 text-2xl font-black sm:text-3xl md:text-4xl">
-              The important details, explained simply.
+              Understand Personal Loans, Without the Confusion.
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-[#65776C] sm:text-base">
-              A personal loan is generally an unsecured loan, which means it
-              usually does not require an asset as collateral. The lender sets
-              the final terms after reviewing your application.
+         A personal loan gives you access to funds without requiring property or other assets as security. Whether it's for planned expenses or unexpected needs, the lender determines your eligibility, interest rate and repayment terms based on your financial profile.
             </p>
           </div>
         </Reveal>
@@ -522,7 +517,7 @@ const PersonalLoanPage = () => {
               className="overflow-hidden rounded-3xl bg-[#E8F4EB] p-3 sm:p-6"
             >
               <motion.img
-                src={personalimageone}
+                src="https://t4.ftcdn.net/jpg/20/13/38/39/360_F_2013383995_GR7c6tqGKlOcXRHBAUq9RGN7ZSYe9niH.jpg"
                 alt="Planning a personal loan budget"
                 loading="lazy"
                 whileHover={{ scale: 1.04 }}
@@ -650,16 +645,15 @@ const PersonalLoanPage = () => {
         >
           <div className="min-w-0">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#FFD34D] sm:text-sm">
-              Make an informed choice
+              MAKE A SMARTER FINANCIAL DECISION
             </p>
 
             <h2 className="mt-2 text-2xl font-black sm:text-3xl">
-              Compare the details before you commit.
+              Choose Wisely. Borrow with Confidence.
             </h2>
 
             <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75">
-              Review lender eligibility, fees and repayment terms carefully
-              before submitting an application.
+        Take time to compare lender requirements, interest rates, additional charges and repayment conditions before submitting your application.
             </p>
           </div>
         </motion.div>
@@ -667,8 +661,8 @@ const PersonalLoanPage = () => {
 
       {/* Footer */}
       <footer className="bg-[#064A31] px-4 py-6 text-center text-xs leading-6 text-white/75 sm:px-6 sm:text-sm">
-        © {new Date().getFullYear()} EkPaisa. Information is general and is
-        not a loan offer or approval guarantee.
+    © {new Date().getFullYear()} EkPaisa. All rights reserved.
+      Information provided is for general guidance only and does not constitute a loan offer or guarantee of approval.
       </footer>
 
     </main>
